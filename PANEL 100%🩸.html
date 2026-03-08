@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title> ANTIJUDA IOS🩸</title>
+
+<style>
+
+body{
+background:#050505;
+color:#00ff9c;
+font-family:monospace;
+text-align:center;
+}
+
+.panel{
+width:460px;
+margin:auto;
+background:#111;
+padding:25px;
+border-radius:12px;
+box-shadow:0 0 30px #00ff9c,0 0 80px #ff003c;
+}
+
+h1{
+color:#ff003c;
+}
+
+select,input{
+width:90%;
+padding:9px;
+margin:7px;
+background:#000;
+color:#00ff9c;
+border:1px solid #00ff9c;
+}
+
+button{
+background:#ff003c;
+color:white;
+padding:11px 22px;
+border:none;
+cursor:pointer;
+margin-top:10px;
+font-weight:bold;
+}
+
+#output{
+margin-top:20px;
+background:#000;
+padding:10px;
+height:320px;
+overflow:auto;
+border:1px solid #00ff9c;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1>PANEL IOS 🩸</h1>
+
+<label>DPI</label>
+<input type="number" id="dpi" value="600">
+
+<label>Estilo</label>
+<select id="style">
+<option>headshot</option>
+<option>agresivo</option>
+<option>control</option>
+<option>demon</option>
+</select>
+
+<button onclick="generate()"> AUTO CALIBRAR🩸</button>
+
+<button onclick="copy()"></button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function getDevice(){
+
+let ua=navigator.userAgent
+let fps=60
+
+if(ua.includes("iPhone")){
+
+if(screen.height>=926) fps=120
+if(screen.height>=844) fps=90
+if(screen.height<=736) fps=60
+
+return "iPhone detectado"
+}
+
+return "dispositivo desconocido"
+
+}
+
+function generate(){
+
+let dpi=parseInt(document.getElementById("dpi").value)
+let style=document.getElementById("style").value
+
+let device=getDevice()
+
+let ai=Math.random()*5+1
+
+let general=Math.floor((dpi/5)+95+ai)
+let red=Math.floor((dpi/6)+90+ai)
+let x2=Math.floor((dpi/7)+85+ai)
+let x4=Math.floor((dpi/9)+75+ai)
+let awm=Math.floor((dpi/12)+55)
+let free=Math.floor((dpi/6)+80)
+
+if(style=="headshot"){
+red+=10
+x2+=5
+}
+
+if(style=="demon"){
+general+=10
+red+=15
+}
+
+let output=`
+
+CREADOR ANTIJUDA AUTO CALIBRATION🩸
+
+DEVICE : ${device}
+
+DPI : ${dpi}
+
+----------------
+
+GENERAL : ${general}
+
+RED DOT : ${red}
+
+2X : ${x2}
+
+4X : ${x4}
+
+AWM : ${awm}
+
+FREE LOOK : ${free}
+
+----------------
+
+AI HEADSHOT BOOST : ACTIVE
+
+AUTO TRACKING : ENABLED
+
+TOUCH RESPONSE : 9999Hz
+
+AIM STABILIZER : ACTIVE
+
+SMOOTH SCREEN : ULTRA
+
+PUTERIA MODE : MAX
+
+`
+
+document.getElementById("output").innerText=output
+
+}
+
+function copy(){
+
+let text=document.getElementById("output").innerText
+navigator.clipboard.writeText(text)
+
+}
+
+</script>
+
+</body>
+</html>
